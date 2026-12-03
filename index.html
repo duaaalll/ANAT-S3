@@ -123,8 +123,8 @@ body.revision .body .sec.flip .tip b{color:var(--clin)}
 .vw-st.anim img{transition:transform .22s cubic-bezier(.2,.7,.2,1)}
 .vw-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:44px!important;height:64px!important;background:rgba(16,18,22,.55)!important;font-size:26px!important}
 .vw-nav:hover{background:rgba(60,64,72,.8)!important}.vw-prev{left:12px}.vw-next{right:12px}
-.vw-help{flex:none;padding:6px 14px 9px;font:300 11.5px inherit;color:rgba(255,255,255,.5);text-align:center}
-@media(max-width:800px){.vw-z,.vw-help .k{display:none}.vw-bar{padding:8px 10px;gap:6px}.vw button{width:34px;height:34px}.vw-nav{width:36px!important;height:52px!important}}
+.vw-help .t{display:none}.vw-help{flex:none;padding:6px 14px 9px;font:300 11.5px inherit;color:rgba(255,255,255,.5);text-align:center}
+@media(max-width:800px){.vw-help .t{display:inline}.vw-z,.vw-help .k{display:none}.vw-bar{padding:8px 10px;gap:6px}.vw button{width:34px;height:34px}.vw-nav{width:36px!important;height:52px!important}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 @media(max-width:900px){.tag{display:none}header input{width:190px}main{padding:30px 28px 80px}}
 @media(max-width:800px){:root{--hh:104px}
@@ -177,7 +177,7 @@ d.getElementById('burger').onclick=function(){if(!wide.matches){nv.classList.tog
 })()</script><script>(function(){var d=document,cur=null;
 function open(img){var card=img.closest('.card'),list=[].slice.call((card||d).querySelectorAll('figure img'));var i=Math.max(0,list.indexOf(img));
  var o=d.createElement('div');o.className='vw';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
- o.innerHTML='<div class="vw-bar"><span class="vw-n"></span><span class="vw-cap"></span><button type="button" data-a="out" aria-label="Dézoomer" title="Dézoomer (−)">−</button><span class="vw-z"></span><button type="button" data-a="in" aria-label="Zoomer" title="Zoomer (+)">+</button><button type="button" data-a="fit" aria-label="Ajuster à l’écran" title="Ajuster (0)">⤢</button><button type="button" data-a="x" aria-label="Fermer" title="Fermer (Échap)">×</button></div><div class="vw-st"><button type="button" class="vw-nav vw-prev" data-a="prev" aria-label="Image précédente">‹</button><img alt=""><button type="button" class="vw-nav vw-next" data-a="next" aria-label="Image suivante">›</button></div><div class="vw-help">Molette ou pincement pour zoomer · glisser pour se déplacer · double-clic pour zoomer/ajuster<span class="k"> · ← → pour changer d’image · Échap pour fermer</span></div>';
+ o.innerHTML='<div class="vw-bar"><span class="vw-n"></span><span class="vw-cap"></span><button type="button" data-a="out" aria-label="Dézoomer" title="Dézoomer (−)">−</button><span class="vw-z"></span><button type="button" data-a="in" aria-label="Zoomer" title="Zoomer (+)">+</button><button type="button" data-a="fit" aria-label="Ajuster à l’écran" title="Ajuster (0)">⤢</button><button type="button" data-a="x" aria-label="Fermer" title="Fermer (Échap)">×</button></div><div class="vw-st"><button type="button" class="vw-nav vw-prev" data-a="prev" aria-label="Image précédente">‹</button><img alt=""><button type="button" class="vw-nav vw-next" data-a="next" aria-label="Image suivante">›</button></div><div class="vw-help">Molette ou pincement pour zoomer · glisser pour se déplacer · double-clic pour zoomer/ajuster<span class="k"> · ← → pour changer d’image · Échap pour fermer</span><span class="t"> · toucher à côté de l’image pour fermer</span></div>';
  d.body.appendChild(o);var prevOv=d.documentElement.style.overflow;d.documentElement.style.overflow='hidden';
  var st=o.querySelector('.vw-st'),im=st.querySelector('img'),zl=o.querySelector('.vw-z'),s=1,s0=1,tx=0,ty=0,nw=1,nh=1,pts=new Map(),bg=0,moved=0,sx=0,pinch=0;
  function W(){return st.clientWidth}function H(){return st.clientHeight}
@@ -201,8 +201,8 @@ function open(img){var card=img.closest('.card'),list=[].slice.call((card||d).qu
   p.x=e.clientX;p.y=e.clientY;moved+=Math.abs(dx)+Math.abs(dy);if(s>s0*1.001){tx+=dx;ty+=dy;draw()}});
  function up(e){if(!pts.has(e.pointerId))return;pts.delete(e.pointerId);if(pts.size)return;st.classList.remove('drag');
   var dx=e.clientX-sx;if(!pinch&&s<=s0*1.001&&list.length>1&&Math.abs(dx)>60){show(dx<0?i+1:i-1);return}
-  if(moved<6&&bg)close()}
- st.addEventListener('pointerup',up);st.addEventListener('pointercancel',up);
+  if(moved<14&&bg)close()}
+ st.addEventListener('pointerup',up);o.addEventListener('pointerup',function(e){if(e.target.closest('button,.vw-st'))return;if(e.target.closest('.vw-help,.vw-bar'))close()});st.addEventListener('pointercancel',up);
  addEventListener('keydown',key);addEventListener('resize',rs);show(i);o.querySelector('[data-a=x]').focus();cur=o}
 d.addEventListener('click',function(e){var im=e.target.closest('.card figure img');if(!im||cur)return;e.preventDefault();open(im)});
 })()</script></body></html>
