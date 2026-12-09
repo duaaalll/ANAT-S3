@@ -428,6 +428,47 @@
         .prof-note .qref a:hover, .prof-note a.qref:hover { color: var(--accent-violet); }
         @keyframes flashq { 0%,100% { box-shadow: 0 1px 3px rgba(0,0,0,.03); } 30% { box-shadow: 0 0 0 4px var(--accent-violet); } }
         .question-card.flash { animation: flashq 1.6s ease 2; }
+
+        /* ---- Sommaire latéral ---- */
+        .side {
+            position: fixed; top: 0; left: 0; bottom: 0; width: 310px; z-index: 300;
+            background: var(--card); border-right: 1px solid var(--border);
+            overflow-y: auto; overscroll-behavior: contain;
+            padding: 0 14px calc(20px + env(safe-area-inset-bottom));
+            transform: translateX(-100%); transition: transform .22s ease;
+        }
+        .side.open { transform: none; box-shadow: 4px 0 24px rgba(0,0,0,.18); }
+        .side-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,.35); z-index: 250; display: none; }
+        .side-backdrop.show { display: block; }
+        .side-head {
+            position: sticky; top: 0; background: var(--card); z-index: 1;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 14px 0 10px; border-bottom: 1px solid var(--border); margin-bottom: 10px;
+            font-weight: bold; font-size: 15px; color: var(--accent-red); text-transform: uppercase; letter-spacing: .3px;
+        }
+        .side-close { border: none; background: none; color: var(--muted); font-size: 18px; cursor: pointer; padding: 4px 8px; }
+        .side-btn {
+            flex-shrink: 0; width: 34px; height: 30px; border-radius: 8px;
+            border: 1px solid var(--field-border); background: var(--field); color: var(--text);
+            font-size: 16px; cursor: pointer; line-height: 1;
+        }
+        .side-chap { display: flex; flex-direction: column; gap: 2px; margin-bottom: 14px; }
+        .side-chap a {
+            display: flex; justify-content: space-between; gap: 8px; padding: 7px 9px; border-radius: 7px;
+            color: var(--text); text-decoration: none; font-size: 13px; line-height: 1.35;
+        }
+        .side-chap a:hover, .side-chap a.cur { background: var(--hover); }
+        .side-chap a.cur { color: var(--primary); font-weight: bold; }
+        .side-chap .cnt { color: var(--muted); font-size: 12px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+        .side .prof-note details { border-radius: 8px; padding: 10px 12px; }
+        .side .prof-note summary { font-size: 13.5px; }
+        .side .prof-note li { font-size: 12.5px; }
+        .side .prof-note ul { padding-left: 16px; }
+        @media (min-width: 1100px) {
+            .side { transform: none; box-shadow: none; }
+            .side-close, .side-btn, .side-backdrop { display: none !important; }
+            body { padding-left: 310px; }
+        }
         /* ---- Tablette & mobile ---- */
         .filters-toggle { display: none; }
         .title-short { display: none; }
@@ -487,9 +528,22 @@
 </head>
 <body>
 
+    <aside class="side" id="side" aria-label="Sommaire">
+        <div class="side-head"><span>Sommaire</span><button class="side-close" onclick="toggleSide(false)" aria-label="Fermer le sommaire">✕</button></div>
+        <nav class="side-chap" id="sideChap"></nav>
+        <div class="prof-note">
+        <details open>
+            <summary>Correction orale de la prof (test 2), transcrite de l'enregistrement</summary>
+            <div class="pn-meta">Enregistrement de 9 min, de mauvaise qualité : le début (avant la veine jugulaire interne) et quelques passages sont inaudibles. Ce qu'elle confirme, dans l'ordre où elle corrige :</div>
+            <ul><li>Veine jugulaire interne : origine dans le <b>sinus sigmoïde</b>. <a class='qref' href="#q-card-4" onclick="goToQuestion(4);return false">→ n° 4</a></li><li>Muscle temporal, pas d'insertion sur : la <b>face externe du processus ptérygoïde</b>. <a class='qref' href="#q-card-5" onclick="goToQuestion(5);return false">→ n° 5</a></li><li>Scalène antérieur, vraies SAUF : <b>B</b>, il s'insère sur les processus <b>transverses</b>, pas articulaires. Elle dit aussi être d'accord avec A (« groupe profond médian ») : A semble accepté aussi, mais le passage est peu audible. <b>Réponse du site corrigée (A → B).</b> <a class='qref' href="#q-card-16" onclick="goToQuestion(16);return false">→ n° 16</a></li><li>Infra-hyoïdiens : <b>omo-hyoïdien</b>. <a class='qref' href="#q-card-11" onclick="goToQuestion(11);return false">→ n° 11</a></li><li>Veine vertébrale : origine dans le <b>plexus veineux sub-occipital</b>. <a class='qref' href="#q-card-12" onclick="goToQuestion(12);return false">→ n° 12</a></li><li>Plan profond de la nuque, NE comprend PAS : le <b>longissimus du cou</b>. <a class='qref' href="#q-card-13" onclick="goToQuestion(13);return false">→ n° 13</a></li><li>Plan des semi-épineux, NE comprend PAS : les <b>inter-épineux</b>. <a class='qref' href="#q-card-14" onclick="goToQuestion(14);return false">→ n° 14</a></li><li>Groupe profond latéral, NE comprend PAS : le <b>long du cou</b>. <a class='qref' href="#q-card-15" onclick="goToQuestion(15);return false">→ n° 15</a></li><li>Supra-hyoïdiens, NE comprend PAS : le <b>sterno-cléido-mastoïdien</b>. <a class='qref' href="#q-card-17" onclick="goToQuestion(17);return false">→ n° 17</a></li><li>Trapèze : <b>nerf XI</b>. Ventre antérieur du digastrique : <b>branches du mandibulaire</b>. <span class='qref'>→ n° <a href="#q-card-18" onclick="goToQuestion(18);return false">18</a>-<a href="#q-card-19" onclick="goToQuestion(19);return false">19</a></span></li><li>Artère occipitale : collatérale <b>stylo-mastoïdienne</b>. Artère maxillaire : terminale <b>sphéno-palatine</b>. <span class='qref'>→ n° <a href="#q-card-51" onclick="goToQuestion(51);return false">51</a>, <a href="#q-card-50" onclick="goToQuestion(50);return false">50</a></span></li><li>Veine jugulaire externe : origine dans la <b>veine temporale superficielle</b>. <a class='qref' href="#q-card-25" onclick="goToQuestion(25);return false">→ n° 25</a></li><li>Nasociliaire, NE donne PAS : le <b>supra-orbitaire</b> (« c'est le nerf frontal »). Le frontal donne le <b>supra-trochléaire</b>. <span class='qref'>→ n° <a href="#q-card-113" onclick="goToQuestion(113);return false">113</a>, <a href="#q-card-115" onclick="goToQuestion(115);return false">115</a></span></li><li>Nerf ptérygo-palatin (« ou sphéno-palatin »), NE donne PAS : passage peu audible ; elle cite les nasaux supérieurs et le naso-palatin comme branches. <a class='qref' href="#q-card-114" onclick="goToQuestion(114);return false">→ n° 114</a></li><li>Glande lacrymale : noyau lacrymo-muco-nasal → <b>VII</b> → <b>grand pétreux</b> → ganglion ptérygo-palatin → <b>nerf orbitaire</b> → anastomose avec le nerf lacrymal. <a class='qref' href="#q-card-26" onclick="goToQuestion(26);return false">→ n° 26</a></li><li><span class='new'>Nouvelle question :</span> l'origine apparente du trijumeau est à la <b>limite entre la face inférieure et la face latérale du pont</b>.</li><li>Affirmation fausse sur le trijumeau : il est mixte (vrai), donne 3 branches terminales ; la fausse semble attribuer au mandibulaire un nerf alvéolaire supérieur (qui vient du maxillaire). Passage peu audible. <a class='qref' href="#q-card-134" onclick="goToQuestion(134);return false">→ n° 134</a></li><li>Larynx, la fausse : l'épiglotte à grosse extrémité <b>inférieure</b> (elle est <b>supérieure</b>). Les aryténoïdes n'ont <b>pas de chaton</b>. <span class='qref'>→ n° <a href="#q-card-32" onclick="goToQuestion(32);return false">32</a>-<a href="#q-card-33" onclick="goToQuestion(33);return false">33</a></span></li></ul>
+        </details>
+        </div>
+    </aside>
+    <div class="side-backdrop" id="sideBackdrop" onclick="toggleSide(false)"></div>
     <div class="topbar" id="topbar">
         <div class="topbar-inner">
             <div class="title-row">
+                <button class="side-btn" id="sideBtn" onclick="toggleSide()" aria-label="Ouvrir le sommaire" title="Sommaire">☰</button>
                 <h1 class="main-title"><span class="title-full">QCM ANATOMIE S3 — TEST 2 (169 QUESTIONS)</span><span class="title-short">QCM TEST 2</span></h1>
                 <div class="score-badge" id="scoreBadge">Score : 0 / 0 (0%)</div>
                 <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="Changer de thème" title="Mode clair / sombre"></button>
@@ -514,13 +568,6 @@
         </div>
     </div>
 
-    <div class="container prof-note">
-        <details>
-            <summary>Correction orale de la prof (test 2), transcrite de l'enregistrement</summary>
-            <div class="pn-meta">Enregistrement de 9 min, de mauvaise qualité : le début (avant la veine jugulaire interne) et quelques passages sont inaudibles. Ce qu'elle confirme, dans l'ordre où elle corrige :</div>
-            <ul><li>Veine jugulaire interne : origine dans le <b>sinus sigmoïde</b>. <a class='qref' href="#q-card-4" onclick="goToQuestion(4);return false">→ n° 4</a></li><li>Muscle temporal, pas d'insertion sur : la <b>face externe du processus ptérygoïde</b>. <a class='qref' href="#q-card-5" onclick="goToQuestion(5);return false">→ n° 5</a></li><li>Scalène antérieur, vraies SAUF : <b>B</b>, il s'insère sur les processus <b>transverses</b>, pas articulaires. Elle dit aussi être d'accord avec A (« groupe profond médian ») : A semble accepté aussi, mais le passage est peu audible. <b>Réponse du site corrigée (A → B).</b> <a class='qref' href="#q-card-16" onclick="goToQuestion(16);return false">→ n° 16</a></li><li>Infra-hyoïdiens : <b>omo-hyoïdien</b>. <a class='qref' href="#q-card-11" onclick="goToQuestion(11);return false">→ n° 11</a></li><li>Veine vertébrale : origine dans le <b>plexus veineux sub-occipital</b>. <a class='qref' href="#q-card-12" onclick="goToQuestion(12);return false">→ n° 12</a></li><li>Plan profond de la nuque, NE comprend PAS : le <b>longissimus du cou</b>. <a class='qref' href="#q-card-13" onclick="goToQuestion(13);return false">→ n° 13</a></li><li>Plan des semi-épineux, NE comprend PAS : les <b>inter-épineux</b>. <a class='qref' href="#q-card-14" onclick="goToQuestion(14);return false">→ n° 14</a></li><li>Groupe profond latéral, NE comprend PAS : le <b>long du cou</b>. <a class='qref' href="#q-card-15" onclick="goToQuestion(15);return false">→ n° 15</a></li><li>Supra-hyoïdiens, NE comprend PAS : le <b>sterno-cléido-mastoïdien</b>. <a class='qref' href="#q-card-17" onclick="goToQuestion(17);return false">→ n° 17</a></li><li>Trapèze : <b>nerf XI</b>. Ventre antérieur du digastrique : <b>branches du mandibulaire</b>. <span class='qref'>→ n° <a href="#q-card-18" onclick="goToQuestion(18);return false">18</a>-<a href="#q-card-19" onclick="goToQuestion(19);return false">19</a></span></li><li>Artère occipitale : collatérale <b>stylo-mastoïdienne</b>. Artère maxillaire : terminale <b>sphéno-palatine</b>. <span class='qref'>→ n° <a href="#q-card-51" onclick="goToQuestion(51);return false">51</a>, <a href="#q-card-50" onclick="goToQuestion(50);return false">50</a></span></li><li>Veine jugulaire externe : origine dans la <b>veine temporale superficielle</b>. <a class='qref' href="#q-card-25" onclick="goToQuestion(25);return false">→ n° 25</a></li><li>Nasociliaire, NE donne PAS : le <b>supra-orbitaire</b> (« c'est le nerf frontal »). Le frontal donne le <b>supra-trochléaire</b>. <span class='qref'>→ n° <a href="#q-card-113" onclick="goToQuestion(113);return false">113</a>, <a href="#q-card-115" onclick="goToQuestion(115);return false">115</a></span></li><li>Nerf ptérygo-palatin (« ou sphéno-palatin »), NE donne PAS : passage peu audible ; elle cite les nasaux supérieurs et le naso-palatin comme branches. <a class='qref' href="#q-card-114" onclick="goToQuestion(114);return false">→ n° 114</a></li><li>Glande lacrymale : noyau lacrymo-muco-nasal → <b>VII</b> → <b>grand pétreux</b> → ganglion ptérygo-palatin → <b>nerf orbitaire</b> → anastomose avec le nerf lacrymal. <a class='qref' href="#q-card-26" onclick="goToQuestion(26);return false">→ n° 26</a></li><li><span class='new'>Nouvelle question :</span> l'origine apparente du trijumeau est à la <b>limite entre la face inférieure et la face latérale du pont</b>.</li><li>Affirmation fausse sur le trijumeau : il est mixte (vrai), donne 3 branches terminales ; la fausse semble attribuer au mandibulaire un nerf alvéolaire supérieur (qui vient du maxillaire). Passage peu audible. <a class='qref' href="#q-card-134" onclick="goToQuestion(134);return false">→ n° 134</a></li><li>Larynx, la fausse : l'épiglotte à grosse extrémité <b>inférieure</b> (elle est <b>supérieure</b>). Les aryténoïdes n'ont <b>pas de chaton</b>. <span class='qref'>→ n° <a href="#q-card-32" onclick="goToQuestion(32);return false">32</a>-<a href="#q-card-33" onclick="goToQuestion(33);return false">33</a></span></li></ul>
-        </details>
-    </div>
     <div class="container" id="quizContainer"></div>
     <button class="to-top" id="toTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Revenir en haut">↑</button>
 
@@ -686,7 +733,7 @@
 
             list.forEach(q => {
                 if (!isShuffled && q.section !== lastSection) {
-                    htmlParts.push(`<h2 class="section-heading">${escapeHtml(q.section)}</h2>`);
+                    htmlParts.push(`<h2 class="section-heading" id="sec-${SECTIONS.indexOf(q.section)}">${escapeHtml(q.section)}</h2>`);
                     lastSection = q.section;
                 }
 
@@ -794,6 +841,7 @@
                 card = document.getElementById(`q-card-${num}`);
             }
             if (!card) return;
+            toggleSide(false);
             requestAnimationFrame(() => {
                 const head = document.getElementById("topbar").offsetHeight;
                 const y = card.getBoundingClientRect().top + window.scrollY - head - 10;
@@ -806,6 +854,47 @@
             const m = location.hash.match(/^#q-card-(\d+)$/);
             if (m) setTimeout(() => goToQuestion(Number(m[1])), 50);
         });
+
+        const WIDE = window.matchMedia("(min-width: 1100px)");
+        function toggleSide(force) {
+            const side = document.getElementById("side");
+            const open = typeof force === "boolean" ? force : !side.classList.contains("open");
+            side.classList.toggle("open", open && !WIDE.matches);
+            document.getElementById("sideBackdrop").classList.toggle("show", open && !WIDE.matches);
+            document.body.style.overflow = open && !WIDE.matches ? "hidden" : "";
+        }
+        function buildSideChapters() {
+            const nav = document.getElementById("sideChap");
+            nav.innerHTML = SECTIONS.map((sec, i) => {
+                const n = QUESTIONS.filter(q => q.section === sec).length;
+                return `<a href="#sec-${i}" data-i="${i}" onclick="goToSection(${i});return false"><span>${escapeHtml(sec)}</span><span class="cnt">${n}</span></a>`;
+            }).join("");
+        }
+        function goToSection(i) {
+            if (currentSection !== "ALL" || currentFilter !== "all" || isShuffled) {
+                currentSection = "ALL"; document.getElementById("sectionSelect").value = "ALL";
+                if (isShuffled) { isShuffled = false; document.getElementById("shuffleBtn").classList.remove("active"); }
+                setFilter("all", document.querySelector(".btn[data-filter='all']"));
+            }
+            toggleSide(false);
+            const h = document.getElementById(`sec-${i}`);
+            if (!h) return;
+            requestAnimationFrame(() => {
+                const head = document.getElementById("topbar").offsetHeight;
+                window.scrollTo({ top: Math.max(0, h.getBoundingClientRect().top + window.scrollY - head - 8), behavior: "smooth" });
+            });
+        }
+        function markCurrentChapter() {
+            const head = document.getElementById("topbar").offsetHeight + 20;
+            let cur = -1;
+            document.querySelectorAll(".section-heading").forEach(h => {
+                if (h.getBoundingClientRect().top - head <= 0) cur = Number(h.id.slice(4));
+            });
+            document.querySelectorAll(".side-chap a").forEach(a => a.classList.toggle("cur", Number(a.dataset.i) === cur));
+        }
+        window.addEventListener("scroll", markCurrentChapter, { passive: true });
+        WIDE.addEventListener("change", () => toggleSide(false));
+        buildSideChapters();
         render();
     </script>
 </body>
