@@ -422,6 +422,11 @@
         .prof-note li { margin: 4px 0; font-size: 13.5px; }
         .prof-note .qref { color: var(--accent-orange); font-weight: bold; white-space: nowrap; }
         .prof-note .new { color: var(--err-text); font-weight: bold; }
+
+        .prof-note .qref a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+        .prof-note .qref a:hover { color: var(--accent-violet); }
+        @keyframes flashq { 0%,100% { box-shadow: 0 1px 3px rgba(0,0,0,.03); } 30% { box-shadow: 0 0 0 4px var(--accent-violet); } }
+        .question-card.flash { animation: flashq 1.6s ease 2; }
         /* ---- Tablette & mobile ---- */
         .filters-toggle { display: none; }
         .title-short { display: none; }
@@ -512,7 +517,7 @@
         <details>
             <summary>Correction orale de la prof (test 2), transcrite de l'enregistrement</summary>
             <div class="pn-meta">Enregistrement de 9 min, de mauvaise qualité : le début (avant la veine jugulaire interne) et quelques passages sont inaudibles. Ce qu'elle confirme, dans l'ordre où elle corrige :</div>
-            <ul><li>Veine jugulaire interne : origine dans le <b>sinus sigmoïde</b>. <span class='qref'>→ n° 4</span></li><li>Muscle temporal, pas d'insertion sur : la <b>face externe du processus ptérygoïde</b>. <span class='qref'>→ n° 5</span></li><li>Scalène antérieur, vraies SAUF : <b>B</b>, il s'insère sur les processus <b>transverses</b>, pas articulaires. Elle dit aussi être d'accord avec A (« groupe profond médian ») : A semble accepté aussi, mais le passage est peu audible. <b>Réponse du site corrigée (A → B).</b> <span class='qref'>→ n° 16</span></li><li>Infra-hyoïdiens : <b>omo-hyoïdien</b>. <span class='qref'>→ n° 11</span></li><li>Veine vertébrale : origine dans le <b>plexus veineux sub-occipital</b>. <span class='qref'>→ n° 12</span></li><li>Plan profond de la nuque, NE comprend PAS : le <b>longissimus du cou</b>. <span class='qref'>→ n° 13</span></li><li>Plan des semi-épineux, NE comprend PAS : les <b>inter-épineux</b>. <span class='qref'>→ n° 14</span></li><li>Groupe profond latéral, NE comprend PAS : le <b>long du cou</b>. <span class='qref'>→ n° 15</span></li><li>Supra-hyoïdiens, NE comprend PAS : le <b>sterno-cléido-mastoïdien</b>. <span class='qref'>→ n° 17</span></li><li>Trapèze : <b>nerf XI</b>. Ventre antérieur du digastrique : <b>branches du mandibulaire</b>. <span class='qref'>→ n° 18-19</span></li><li>Artère occipitale : collatérale <b>stylo-mastoïdienne</b>. Artère maxillaire : terminale <b>sphéno-palatine</b>. <span class='qref'>→ n° 51, 50</span></li><li>Veine jugulaire externe : origine dans la <b>veine temporale superficielle</b>. <span class='qref'>→ n° 25</span></li><li>Nasociliaire, NE donne PAS : le <b>supra-orbitaire</b> (« c'est le nerf frontal »). Le frontal donne le <b>supra-trochléaire</b>. <span class='qref'>→ n° 113, 115</span></li><li>Nerf ptérygo-palatin (« ou sphéno-palatin »), NE donne PAS : passage peu audible ; elle cite les nasaux supérieurs et le naso-palatin comme branches. <span class='qref'>→ n° 114</span></li><li>Glande lacrymale : noyau lacrymo-muco-nasal → <b>VII</b> → <b>grand pétreux</b> → ganglion ptérygo-palatin → <b>nerf orbitaire</b> → anastomose avec le nerf lacrymal. <span class='qref'>→ n° 26</span></li><li><span class='new'>Nouvelle question :</span> l'origine apparente du trijumeau est à la <b>limite entre la face inférieure et la face latérale du pont</b>.</li><li>Affirmation fausse sur le trijumeau : il est mixte (vrai), donne 3 branches terminales ; la fausse semble attribuer au mandibulaire un nerf alvéolaire supérieur (qui vient du maxillaire). Passage peu audible. <span class='qref'>→ n° 134</span></li><li>Larynx, la fausse : l'épiglotte à grosse extrémité <b>inférieure</b> (elle est <b>supérieure</b>). Les aryténoïdes n'ont <b>pas de chaton</b>. <span class='qref'>→ n° 32-33</span></li></ul>
+            <ul><li>Veine jugulaire interne : origine dans le <b>sinus sigmoïde</b>. <span class='qref'>→ n° <a href="#q-card-4" onclick="goToQuestion(4);return false">4</a></span></li><li>Muscle temporal, pas d'insertion sur : la <b>face externe du processus ptérygoïde</b>. <span class='qref'>→ n° <a href="#q-card-5" onclick="goToQuestion(5);return false">5</a></span></li><li>Scalène antérieur, vraies SAUF : <b>B</b>, il s'insère sur les processus <b>transverses</b>, pas articulaires. Elle dit aussi être d'accord avec A (« groupe profond médian ») : A semble accepté aussi, mais le passage est peu audible. <b>Réponse du site corrigée (A → B).</b> <span class='qref'>→ n° <a href="#q-card-16" onclick="goToQuestion(16);return false">16</a></span></li><li>Infra-hyoïdiens : <b>omo-hyoïdien</b>. <span class='qref'>→ n° <a href="#q-card-11" onclick="goToQuestion(11);return false">11</a></span></li><li>Veine vertébrale : origine dans le <b>plexus veineux sub-occipital</b>. <span class='qref'>→ n° <a href="#q-card-12" onclick="goToQuestion(12);return false">12</a></span></li><li>Plan profond de la nuque, NE comprend PAS : le <b>longissimus du cou</b>. <span class='qref'>→ n° <a href="#q-card-13" onclick="goToQuestion(13);return false">13</a></span></li><li>Plan des semi-épineux, NE comprend PAS : les <b>inter-épineux</b>. <span class='qref'>→ n° <a href="#q-card-14" onclick="goToQuestion(14);return false">14</a></span></li><li>Groupe profond latéral, NE comprend PAS : le <b>long du cou</b>. <span class='qref'>→ n° <a href="#q-card-15" onclick="goToQuestion(15);return false">15</a></span></li><li>Supra-hyoïdiens, NE comprend PAS : le <b>sterno-cléido-mastoïdien</b>. <span class='qref'>→ n° <a href="#q-card-17" onclick="goToQuestion(17);return false">17</a></span></li><li>Trapèze : <b>nerf XI</b>. Ventre antérieur du digastrique : <b>branches du mandibulaire</b>. <span class='qref'>→ n° <a href="#q-card-18" onclick="goToQuestion(18);return false">18</a>-<a href="#q-card-19" onclick="goToQuestion(19);return false">19</a></span></li><li>Artère occipitale : collatérale <b>stylo-mastoïdienne</b>. Artère maxillaire : terminale <b>sphéno-palatine</b>. <span class='qref'>→ n° <a href="#q-card-51" onclick="goToQuestion(51);return false">51</a>, <a href="#q-card-50" onclick="goToQuestion(50);return false">50</a></span></li><li>Veine jugulaire externe : origine dans la <b>veine temporale superficielle</b>. <span class='qref'>→ n° <a href="#q-card-25" onclick="goToQuestion(25);return false">25</a></span></li><li>Nasociliaire, NE donne PAS : le <b>supra-orbitaire</b> (« c'est le nerf frontal »). Le frontal donne le <b>supra-trochléaire</b>. <span class='qref'>→ n° <a href="#q-card-113" onclick="goToQuestion(113);return false">113</a>, <a href="#q-card-115" onclick="goToQuestion(115);return false">115</a></span></li><li>Nerf ptérygo-palatin (« ou sphéno-palatin »), NE donne PAS : passage peu audible ; elle cite les nasaux supérieurs et le naso-palatin comme branches. <span class='qref'>→ n° <a href="#q-card-114" onclick="goToQuestion(114);return false">114</a></span></li><li>Glande lacrymale : noyau lacrymo-muco-nasal → <b>VII</b> → <b>grand pétreux</b> → ganglion ptérygo-palatin → <b>nerf orbitaire</b> → anastomose avec le nerf lacrymal. <span class='qref'>→ n° <a href="#q-card-26" onclick="goToQuestion(26);return false">26</a></span></li><li><span class='new'>Nouvelle question :</span> l'origine apparente du trijumeau est à la <b>limite entre la face inférieure et la face latérale du pont</b>.</li><li>Affirmation fausse sur le trijumeau : il est mixte (vrai), donne 3 branches terminales ; la fausse semble attribuer au mandibulaire un nerf alvéolaire supérieur (qui vient du maxillaire). Passage peu audible. <span class='qref'>→ n° <a href="#q-card-134" onclick="goToQuestion(134);return false">134</a></span></li><li>Larynx, la fausse : l'épiglotte à grosse extrémité <b>inférieure</b> (elle est <b>supérieure</b>). Les aryténoïdes n'ont <b>pas de chaton</b>. <span class='qref'>→ n° <a href="#q-card-32" onclick="goToQuestion(32);return false">32</a>-<a href="#q-card-33" onclick="goToQuestion(33);return false">33</a></span></li></ul>
         </details>
     </div>
     <div class="container" id="quizContainer"></div>
@@ -778,6 +783,28 @@
             paintThemeButton();
         }
         paintThemeButton();
+
+        function goToQuestion(num) {
+            let card = document.getElementById(`q-card-${num}`);
+            if (!card) {
+                currentSection = "ALL"; document.getElementById("sectionSelect").value = "ALL";
+                if (isShuffled) { isShuffled = false; document.getElementById("shuffleBtn").classList.remove("active"); }
+                setFilter("all", document.querySelector(".btn[data-filter='all']"));
+                card = document.getElementById(`q-card-${num}`);
+            }
+            if (!card) return;
+            requestAnimationFrame(() => {
+                const head = document.getElementById("topbar").offsetHeight;
+                const y = card.getBoundingClientRect().top + window.scrollY - head - 10;
+                window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+            });
+            card.classList.remove("flash"); void card.offsetWidth; card.classList.add("flash");
+            try { history.replaceState(null, "", `#q-card-${num}`); } catch (e) {}
+        }
+        window.addEventListener("load", () => {
+            const m = location.hash.match(/^#q-card-(\d+)$/);
+            if (m) setTimeout(() => goToQuestion(Number(m[1])), 50);
+        });
         render();
     </script>
 </body>
