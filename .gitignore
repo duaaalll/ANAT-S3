@@ -1,0 +1,6 @@
+
+# Documents protégés : jamais sur GitHub (dépôt public possible)
+sources/
+sauvegardes/
+__pycache__/
+*.pyc
