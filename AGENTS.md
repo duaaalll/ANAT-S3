@@ -52,3 +52,6 @@ Mots-clés en `<b>` : artères, veines, nerfs, faces, bords… sont colorés aut
 
 ## Confidentialité
 `sources/` est ignoré par git : livres, transcriptions et notes ne vont **jamais** sur GitHub.
+
+## Backup & transfert (prompt récapitulatif)
+- Maintenir à jour le prompt récapitulatif du projet ([sources/prompt-nouveau-semestre.md](sources/prompt-nouveau-semestre.md)) à chaque nouvelle fonctionnalité, règle ou évolution importante, pour pouvoir recréer un site similaire ou basculer facilement vers un autre modèle ou agent.
