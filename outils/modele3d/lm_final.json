@@ -1253,6 +1253,22 @@
         12
       ],
       "mesh": "temporal_d"
+    },
+    "Racine longitudinale": {
+      "p": [
+        -0.05903,
+        -0.01372,
+        0.00667
+      ],
+      "n": [
+        -0.963,
+        0.116,
+        0.242
+      ],
+      "f": [
+        12
+      ],
+      "mesh": "temporal_d"
     }
   },
   "occipital": {
