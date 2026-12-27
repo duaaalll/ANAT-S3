@@ -55,3 +55,19 @@ Mots-clés en `<b>` : artères, veines, nerfs, faces, bords… sont colorés aut
 
 ## Backup & transfert (prompt récapitulatif)
 - Maintenir à jour le prompt récapitulatif du projet ([sources/prompt-nouveau-semestre.md](sources/prompt-nouveau-semestre.md)) à chaque nouvelle fonctionnalité, règle ou évolution importante, pour pouvoir recréer un site similaire ou basculer facilement vers un autre modèle ou agent.
+
+## Préférences utilisateur & manière de travailler
+- **Non-développeur (MG2 Iași) :** réponses courtes, claires, en français ; toujours proposer ou vérifier visuellement avant d'étendre un nouveau format à plusieurs fiches (POC d'abord).
+- **Pas de mode lecture / plein écran automatique au scroll** (uniquement plein écran manuel `F` / `#fs` + astuce `#fstip` une seule fois).
+- **Ostéologie (3D) :** os seuls colorés par zones + repères précis colorés par catégorie + tiroir `Liste des repères (N)` uniquement (pas de tubes 3D de vaisseaux/nerfs sur les os, pas de chrono/score Quiz). Toujours incrémenter le nom d'un `.glb` modifié (`_v2`, `_v3`…).
+- **Artères (schémas SVG `.artbox`) :** code couleur anatomique strict (**artères** rouge/bordeaux, **veines** bleu, **nerfs/glomus** jaune, **muscles** vert, **gaine/repère** violet), orientations explicites (`DROITE`/`GAUCHE`, type de coupe), légende des couleurs en bas, mode Quiz intégré et boussole `.zmap` coordonnée.
+- **Jamais de puces cerclées** `①②③`. Toujours vérifier avec `outils/verifier.py` + test navigateur (PC et mobile 390 px, mode clair + sombre OLED, 0 débordement, 0 chevauchement).
+
+## État actuel & travail en Remote (Google Drive)
+- **142 fiches** (les fiches 16 et 17 de la voûte ont été fusionnées dans la **fiche 16**, numéros 18–143 inchangés, `#s17` redirige vers `#s16`).
+- **Ostéologie (1–38) :** 100 % terminée et vérifiée (15 modèles 3D `.glb` + 237 repères vérifiés, synchro Texte ↔ 3D, Mémento).
+- **Artères (51–69) :** texte aligné sur Livre Dr. Anca + Kamina (0 Doc CM/TP). POC `.artbox` validé et publié sur la **fiche 51** (prêt à décliner sur 52–69).
+- **Google Drive privé (pour les sessions Remote sans PC) :**
+  - Dossier `ANAT-S3` : `1qmGu3q9WD4r30v7RFu-L0OU9QoAFxub7`
+  - Dossier `ANAT-S3/sources` (livres PDF, transcriptions, notes, prompt) : `1-3CnDmTE5wNYLGw9vrh4e1a7GS_6KWVb`
+  - Copie Drive de `index.html` : `1CkBlAYT5IzLkSYg0EHa5gfwK50UWUvfT` (mettre à jour avec `gdrive mutate update` après les grosses modifs).
