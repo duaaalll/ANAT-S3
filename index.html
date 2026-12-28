@@ -309,8 +309,25 @@ section.sec.zcard.s3d-act{border-left:4px solid var(--zc,var(--steel));padding-l
 #fstip button.cl:hover{color:var(--ink,#222)}
 @media(max-width:1099px){#fstip .ft-k{display:none}}
 @media print{#fstip{display:none!important}}
+.gtime{margin-bottom:14px}
+.gtime>summary{align-items:center}
+.gtime .gt-t{display:inline-flex;align-items:center;gap:7px;font-weight:700;color:var(--ink)}
+.gtime .gt-t svg{width:15px;height:15px;fill:none;stroke:var(--steel-dk);stroke-width:2;stroke-linecap:round;flex:none}
+.gtime .gt-v{font-weight:700;color:var(--steel-dk);font-variant-numeric:tabular-nums;margin-left:auto;font-size:15px}
+.gtime .gt-sub{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.gtime .gt-body{padding:0 16px 14px;border-top:1px solid var(--line)}
+.gtime .gt-list{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:2px}
+.gtime .gt-list li{display:flex;align-items:baseline;gap:10px;font-size:13.5px;padding:4px 0;border-bottom:1px solid var(--line)}
+.gtime .gt-list li:last-child{border-bottom:0}
+.gtime .gt-list a{color:var(--ink);text-decoration:none;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gtime .gt-list a:hover{color:var(--steel-dk);text-decoration:underline}
+.gtime .gt-list span{color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;font-size:12.5px}
+.gtime .gt-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;font-size:12.5px;color:var(--muted)}
+.gtime .gt-rst{background:transparent;border:1px solid var(--line);color:var(--muted);padding:3px 9px;border-radius:2px;font-size:12px;cursor:pointer}
+.gtime .gt-rst:hover{color:var(--clin);border-color:var(--clin)}
+@media print{.gtime{display:none!important}}
 </style></head><body><div id="bar"></div>
-<header><button id="burger" aria-label="Afficher ou masquer le sommaire" title="Afficher / masquer le sommaire">☰</button><div class="brand"><h1>Anatomie S3</h1><span class="tag"><span class="tb">Tête et Cou · Atlas de révision</span><span id="ver">version du 28/12 21:15 — Compteurs muscles/nerfs/arteres/veines (os 1-28)</span></span></div>
+<header><button id="burger" aria-label="Afficher ou masquer le sommaire" title="Afficher / masquer le sommaire">☰</button><div class="brand"><h1>Anatomie S3</h1><span class="tag"><span class="tb">Tête et Cou · Atlas de révision</span><span id="ver">version du 28/12 21:39 — Minuteur global de revision en haut du site</span></span></div>
 <div class="tools"><label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Rechercher un sujet…" aria-label="Rechercher un sujet"></label>
 <button id="rev" class="ibtn" type="button" aria-pressed="false" aria-label="Mode révision" title="Mode révision : floute les termes en gras"><svg class="i-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="i-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.4 10.4 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6A17 17 0 0 0 2 12s3.6 7 10 7a9.8 9.8 0 0 0 4.4-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button>
 <button id="fs" class="ibtn" type="button" aria-pressed="false" aria-label="Plein écran" title="Plein écran" hidden><svg class="i-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><svg class="i-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button><button id="theme" class="ibtn" type="button" aria-label="Basculer mode clair / sombre" title="Mode clair / sombre"><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button><button id="hh" class="ibtn" type="button" aria-label="Masquer le bandeau" title="Masquer le bandeau"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button></div></header><button id="exitfs" type="button" aria-label="Quitter le plein écran" title="Quitter le plein écran (Échap ou F)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button><button id="showhead" type="button" aria-label="Afficher le bandeau" title="Afficher le bandeau"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><nav></nav><main></main><button id="top" aria-label="Haut de page">↑</button>
@@ -899,17 +916,29 @@ function prog(){var f=Math.min(act/P,1),h=41*f;R.setAttribute('y',50-h);R.setAtt
 var ot;O.onclick=function(e){e.stopPropagation();clearTimeout(ot);if(O.classList.toggle('open'))ot=setTimeout(function(){O.classList.remove('open')},3000)};document.addEventListener('click',function(){O.classList.remove('open')});prog();e.onclick=hide;
 setInterval(function(){var n=Date.now();if(document.visibilityState==='visible')act+=Math.min(n-last,60000);last=n;if(act>=P){act=0;show();var o=document.getElementById('ossi');o.classList.remove('pop');void o.offsetWidth;o.classList.add('pop')}prog()},5000);
 document.addEventListener('visibilitychange',function(){last=Date.now()});
-if(/[?&#]egg\b/.test(location.search+location.hash))setTimeout(show,800);window.anatEgg=show})()</script><script>(function(){var d=document,K='anat-time',T={};try{T=JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){}
+if(/[?&#]egg\b/.test(location.search+location.hash))setTimeout(show,800);window.anatEgg=show})()</script><script>(function(){var d=document,K='anat-time',T={};function load(){try{T=JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){T={}}}load();
 var ic='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+function fmt(ms){var m=Math.floor((ms||0)/60000);if(m<1)return ms>0?'< 1 min':'0 min';return m<60?m+' min':Math.floor(m/60)+' h '+String(m%60).padStart(2,'0')}
 function lab(id){var c=d.getElementById(id);if(!c)return;var sm=c.querySelector(':scope>summary');if(!sm)return;var t=sm.querySelector('.tm');if(!t){t=d.createElement('span');t.className='tm';sm.appendChild(t)}
  var m=Math.floor((T[id]||0)/60000);if(m<1){t.innerHTML='';t.removeAttribute('title');return}
- var txt=m<60?m+' min':Math.floor(m/60)+' h '+String(m%60).padStart(2,'0');t.innerHTML=ic+txt;t.title='Temps passé sur ce sujet : '+txt}
-d.querySelectorAll('details.card[id]').forEach(function(c){lab(c.id)});
+ var txt=fmt(T[id]);t.innerHTML=ic+txt;t.title='Temps passé sur ce sujet : '+txt}
+var mn=d.querySelector('main'),gt=d.createElement('details');gt.className='stats gtime';gt.id='gtime';
+gt.innerHTML='<summary><span class="gt-t">'+ic+'Temps total de révision</span><span class="gt-sub" id="gt-sub"></span><span class="gt-v" id="gt-val">0 min</span></summary><div class="gt-body"><ul class="gt-list" id="gt-list"></ul><div class="gt-foot"><span>Additionne automatiquement tous les minuteurs des fiches.</span><button type="button" class="gt-rst" id="gt-rst">Réinitialiser</button></div></div>';
+if(mn)mn.insertBefore(gt,mn.firstChild);
+function updTotal(){var tot=0,rows=[];Object.keys(T).forEach(function(id){var v=Number(T[id])||0;if(v<=0)return;tot+=v;var c=d.getElementById(id);var ttl=c&&c.querySelector('.ttl')?c.querySelector('.ttl').textContent:id;var num=c&&c.querySelector('.num')?c.querySelector('.num').textContent+' · ':'';if(v>=60000)rows.push({id:id,ms:v,label:num+ttl})});
+ rows.sort(function(a,b){return b.ms-a.ms});
+ var gv=d.getElementById('gt-val'),gs=d.getElementById('gt-sub'),gl=d.getElementById('gt-list');
+ if(gv){gv.textContent=fmt(tot);gv.title='Temps cumulé sur l’ensemble des fiches : '+fmt(tot)}
+ if(gs)gs.textContent=rows.length?(rows.length+(rows.length>1?' fiches':' fiche')):'aucune fiche encore';
+ if(gl)gl.innerHTML=rows.length?rows.map(function(r){return '<li><a href="#'+r.id+'">'+r.label.replace(/</g,'&lt;')+'</a><span>'+fmt(r.ms)+'</span></li>'}).join(''):'<li><span>Ouvre une fiche pour démarrer le compteur.</span></li>'}
+gt.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(a){e.preventDefault();var c=d.getElementById(a.getAttribute('href').slice(1));if(c){c.open=true;c.scrollIntoView()}return}
+ if(e.target&&e.target.id==='gt-rst'){if(!confirm('Réinitialiser tous les temps de révision ?'))return;T={};try{localStorage.removeItem(K)}catch(err){}d.querySelectorAll('details.card[id]').forEach(function(c){lab(c.id)});updTotal();window.anatTime=T}});
+d.querySelectorAll('details.card[id]').forEach(function(c){lab(c.id)});updTotal();
 function cur(){var top=d.documentElement.classList.contains('nohead')||d.documentElement.classList.contains('novig')?0:(d.querySelector('header')||{offsetHeight:0}).offsetHeight,H=innerHeight-top,best=null,bv=0;
  d.querySelectorAll('details.card[open]').forEach(function(c){var r=c.getBoundingClientRect(),v=Math.min(r.bottom,innerHeight)-Math.max(r.top,top);if(v>bv){bv=v;best=c}});
  return bv>=H*0.35?best:null}
 var last=Date.now();setInterval(function(){var n=Date.now(),dt=Math.min(n-last,60000);last=n;if(d.visibilityState!=='visible')return;
-
- var c=cur();if(!c)return;T[c.id]=(T[c.id]||0)+dt;try{localStorage.setItem(K,JSON.stringify(T))}catch(e){}lab(c.id)},5000);
+ var c=cur();if(!c)return;T[c.id]=(T[c.id]||0)+dt;try{localStorage.setItem(K,JSON.stringify(T))}catch(e){}lab(c.id);updTotal()},5000);
 d.addEventListener('visibilitychange',function(){last=Date.now()});
+window.addEventListener('storage',function(e){if(e.key===K){load();d.querySelectorAll('details.card[id]').forEach(function(c){lab(c.id)});updTotal();window.anatTime=T}});
 window.anatTime=T})()</script></body></html>
