@@ -326,8 +326,34 @@ section.sec.zcard.s3d-act{border-left:4px solid var(--zc,var(--steel));padding-l
 .gtime .gt-rst{background:transparent;border:1px solid var(--line);color:var(--muted);padding:3px 9px;border-radius:2px;font-size:12px;cursor:pointer}
 .gtime .gt-rst:hover{color:var(--clin);border-color:var(--clin)}
 @media print{.gtime{display:none!important}}
+.ck{position:relative;flex:none;width:16px;height:16px;padding:0;margin:0;border:1.5px solid var(--faint);border-radius:3px;background:transparent;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:background .15s,border-color .15s;align-self:center}
+.ck:hover{border-color:var(--steel-dk)}
+.ck[aria-checked=true]{background:#2E7D32;border-color:#2E7D32}
+:root[data-theme=dark] .ck[aria-checked=true]{background:#43A047;border-color:#43A047}
+.ck[aria-checked=true]::after{content:'';width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(42deg) translate(-0.5px,-1px)}
+.ck[aria-checked=mixed]{border-color:var(--steel-dk);background:var(--hover)}
+.ck[aria-checked=mixed]::after{content:'';width:8px;height:2px;background:var(--steel-dk);border-radius:1px}
+nav .pt{align-items:center}
+nav a{align-items:center}
+nav .pt .ck{margin-right:2px}
+nav a .ck{width:14px;height:14px;margin-right:1px}
+nav a .ck[aria-checked=true]::after{width:3.5px;height:7px}
+nav .pt.done,nav a.done{color:var(--muted)}
+nav .pt.done i,nav a.done i{color:#2E7D32}
+:root[data-theme=dark] nav .pt.done i,:root[data-theme=dark] nav a.done i{color:#66BB6A}
+.card>summary .ck{width:18px;height:18px;margin-right:-4px}
+.card.done>summary .num{color:#2E7D32}
+:root[data-theme=dark] .card.done>summary .num{color:#66BB6A}
+.nprog{margin:10px 24px 6px;font:400 12px 'Helvetica Neue',Helvetica,Arial,sans-serif;color:var(--muted);font-variant-numeric:tabular-nums}
+.nprog .np-row{display:flex;justify-content:space-between;align-items:baseline;gap:6px;margin-bottom:5px}
+.nprog b{color:var(--ink)}
+.nprog .np-bar{height:4px;background:var(--line);border-radius:2px;overflow:hidden}
+.nprog .np-bar i{display:block;height:100%;width:0;background:#2E7D32;transition:width .2s}
+:root[data-theme=dark] .nprog .np-bar i{background:#43A047}
+@media(max-width:1300px){.nprog{margin-left:18px;margin-right:18px}}
+@media print{.ck,.nprog{display:none!important}}
 </style></head><body><div id="bar"></div>
-<header><button id="burger" aria-label="Afficher ou masquer le sommaire" title="Afficher / masquer le sommaire">☰</button><div class="brand"><h1>Anatomie S3</h1><span class="tag"><span class="tb">Tête et Cou · Atlas de révision</span><span id="ver">version du 29/12 17:10 — Codes couleurs arteres, muscles, veines, nerfs, ligaments</span></span></div>
+<header><button id="burger" aria-label="Afficher ou masquer le sommaire" title="Afficher / masquer le sommaire">☰</button><div class="brand"><h1>Anatomie S3</h1><span class="tag"><span class="tb">Tête et Cou · Atlas de révision</span><span id="ver">version du 29/12 17:12 — Checkboxes de revision (60 sujets + fiches)</span></span></div>
 <div class="tools"><label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Rechercher un sujet…" aria-label="Rechercher un sujet"></label>
 <button id="rev" class="ibtn" type="button" aria-pressed="false" aria-label="Mode révision" title="Mode révision : floute les termes en gras"><svg class="i-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="i-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.4 10.4 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6A17 17 0 0 0 2 12s3.6 7 10 7a9.8 9.8 0 0 0 4.4-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button>
 <button id="fs" class="ibtn" type="button" aria-pressed="false" aria-label="Plein écran" title="Plein écran" hidden><svg class="i-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><svg class="i-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button><button id="theme" class="ibtn" type="button" aria-label="Basculer mode clair / sombre" title="Mode clair / sombre"><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button><button id="hh" class="ibtn" type="button" aria-label="Masquer le bandeau" title="Masquer le bandeau"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button></div></header><button id="exitfs" type="button" aria-label="Quitter le plein écran" title="Quitter le plein écran (Échap ou F)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button><button id="showhead" type="button" aria-label="Afficher le bandeau" title="Afficher le bandeau"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><nav></nav><main></main><button id="top" aria-label="Haut de page">↑</button>
@@ -943,4 +969,126 @@ var last=Date.now();setInterval(function(){var n=Date.now(),dt=Math.min(n-last,6
  var c=cur();if(!c)return;T[c.id]=(T[c.id]||0)+dt;try{localStorage.setItem(K,JSON.stringify(T))}catch(e){}lab(c.id);updTotal()},5000);
 d.addEventListener('visibilitychange',function(){last=Date.now()});
 window.addEventListener('storage',function(e){if(e.key===K){load();d.querySelectorAll('details.card[id]').forEach(function(c){lab(c.id)});updTotal();window.anatTime=T}});
-window.anatTime=T})()</script></body></html>
+window.anatTime=T})()</script><script>(function(){
+var d=document,K='anat-done',D={};
+function load(){try{D=JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){D={}}}
+function save(){try{localStorage.setItem(K,JSON.stringify(D))}catch(e){}}
+load();
+
+function mkBtn(cls,attrs,label){
+  var b=d.createElement('button');b.type='button';b.className='ck '+cls;
+  b.setAttribute('role','checkbox');b.setAttribute('aria-checked','false');
+  b.setAttribute('aria-label',label);
+  Object.keys(attrs).forEach(function(k){b.dataset[k]=attrs[k]});
+  return b;
+}
+
+// 1. Checkboxes dans l'en-tête de chaque fiche
+d.querySelectorAll('details.card[id]').forEach(function(c){
+  var id=c.id.slice(1),sm=c.querySelector(':scope>summary');
+  if(!sm||sm.querySelector('.ck'))return;
+  sm.insertBefore(mkBtn('ck-f',{f:id},'Marquer la fiche '+id+' comme révisée'),sm.firstChild);
+});
+
+// 2. Décorer le volet latéral (barre de progression + checkboxes sujets et fiches)
+var navEl=d.querySelector('nav');
+function decorateNav(){
+  if(!navEl)return;
+  var nm=navEl.querySelector('.nm');
+  if(nm&&!navEl.querySelector('.nprog')){
+    var pr=d.createElement('div');pr.className='nprog';
+    pr.innerHTML='<div class="np-row"><span id="np-s"><b>0</b> / 60 sujets</span><span id="np-f">0 / 142 fiches</span></div><div class="np-bar"><i id="np-b"></i></div>';
+    nm.insertAdjacentElement('afterend',pr);
+  }
+  navEl.querySelectorAll('a[data-n]').forEach(function(a){
+    if(a.querySelector('.ck'))return;
+    a.insertBefore(mkBtn('ck-f',{f:a.dataset.n},'Marquer la fiche '+a.dataset.n+' comme révisée'),a.firstChild);
+  });
+  navEl.querySelectorAll('.pg').forEach(function(pg){
+    var pt=pg.querySelector('.pt');
+    if(!pt||pt.querySelector('.ck'))return;
+    var fs=[].map.call(pg.querySelectorAll('a[data-n]'),function(a){return a.dataset.n});
+    if(!fs.length)return;
+    pt.insertBefore(mkBtn('ck-p',{fs:fs.join(',')},'Marquer tout ce sujet comme révisé'),pt.firstChild);
+  });
+  syncUI();
+}
+
+function syncUI(){
+  // Cartes principales
+  var allCards=d.querySelectorAll('details.card[id]'),totF=allCards.length,doneF=0;
+  allCards.forEach(function(c){
+    var id=c.id.slice(1),on=!!D[id];
+    if(on)doneF++;
+    c.classList.toggle('done',on);
+    var b=c.querySelector(':scope>summary>.ck-f');
+    if(b)b.setAttribute('aria-checked',on?'true':'false');
+  });
+  // Liens du volet latéral
+  if(navEl){
+    navEl.querySelectorAll('a[data-n]').forEach(function(a){
+      var on=!!D[a.dataset.n];
+      a.classList.toggle('done',on);
+      var b=a.querySelector('.ck-f');
+      if(b)b.setAttribute('aria-checked',on?'true':'false');
+    });
+    // Sujets pratiques dans le volet latéral
+    navEl.querySelectorAll('.pg').forEach(function(pg){
+      var pt=pg.querySelector('.pt');if(!pt)return;
+      var b=pt.querySelector('.ck-p');if(!b)return;
+      var fs=b.dataset.fs.split(',').filter(Boolean);
+      var cnt=fs.filter(function(f){return !!D[f]}).length;
+      var state=cnt===fs.length?'true':(cnt>0?'mixed':'false');
+      b.setAttribute('aria-checked',state);
+      pt.classList.toggle('done',state==='true');
+    });
+  }
+  // Compteur des 60 sujets pratiques (basé sur P)
+  var doneS=0,totS=0;
+  if(typeof P!=='undefined'){
+    P.forEach(function(cat){
+      cat[1].forEach(function(item){
+        var k=item[0],fs=item[2];
+        if(typeof k==='number'&&k>0&&fs.length){
+          totS++;
+          if(fs.every(function(f){return !!D[String(f)]}))doneS++;
+        }
+      });
+    });
+  }
+  var nps=d.getElementById('np-s'),npf=d.getElementById('np-f'),npb=d.getElementById('np-b');
+  if(nps)nps.innerHTML='<b>'+doneS+'</b> / '+totS+' sujets';
+  if(npf)npf.textContent=doneF+' / '+totF+' fiches';
+  if(npb)npb.style.width=(totS?(100*doneS/totS):0).toFixed(1)+'%';
+}
+
+// Gestion des clics en phase de capture (bloque la navigation <a> et le toggle <summary>)
+d.addEventListener('click',function(e){
+  var b=e.target.closest('.ck');
+  if(!b)return;
+  e.preventDefault();
+  e.stopPropagation();
+  if(b.classList.contains('ck-f')){
+    var id=b.dataset.f;
+    if(D[id])delete D[id];else D[id]=1;
+  }else if(b.classList.contains('ck-p')){
+    var fs=b.dataset.fs.split(',').filter(Boolean);
+    var allOn=fs.every(function(f){return !!D[f]});
+    fs.forEach(function(f){if(allOn)delete D[f];else D[f]=1});
+  }
+  save();
+  syncUI();
+},true);
+
+// Ré-appliquer quand drawNav() reconstruit le volet latéral (changement d'onglet 60 sujets / fiches)
+if(navEl&&window.MutationObserver){
+  new MutationObserver(function(){
+    if(!navEl.querySelector('.nprog')||(navEl.querySelector('a[data-n]')&&!navEl.querySelector('a[data-n] .ck'))){
+      decorateNav();
+    }
+  }).observe(navEl,{childList:true});
+}
+window.addEventListener('storage',function(e){if(e.key===K){load();syncUI()}});
+decorateNav();
+window.anatDone=D;
+})()</script></body></html>
