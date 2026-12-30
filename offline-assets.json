@@ -6,7 +6,7 @@
     "icon.svg",
     "apple-touch-icon.png",
     "favicon-32.png",
-    "sync.js",
+    "sync-v2.js",
     "firebase-applet-config.json"
   ],
   "images": [

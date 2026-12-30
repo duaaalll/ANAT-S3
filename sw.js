@@ -1,5 +1,5 @@
 const CACHE = 'anat-s3-offline-v1';
-const CORE = ['./', './index.html', './sync.js', './firebase-applet-config.json', './manifest.json', './icon.svg', './apple-touch-icon.png', './favicon-32.png', './offline-assets.json'];
+const CORE = ['./', './index.html', './sync-v2.js', './firebase-applet-config.json', './manifest.json', './icon.svg', './apple-touch-icon.png', './favicon-32.png', './offline-assets.json'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(
@@ -28,7 +28,7 @@ self.addEventListener('fetch', (e) => {
     req.mode === 'navigate' ||
     url.pathname.endsWith('/') ||
     url.pathname.endsWith('/index.html') ||
-    url.pathname.endsWith('/sync.js') ||
+    url.pathname.endsWith('/sync-v2.js') ||
     url.pathname.endsWith('/firebase-applet-config.json') ||
     url.pathname.endsWith('/offline-assets.json');
 
