@@ -1,0 +1,45 @@
+{
+  "entities": {
+    "SyncState": {
+      "title": "SyncState",
+      "description": "Private per-user revision progress synced across devices (checked fiches and revision timers).",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID matching the document ID.",
+          "maxLength": 128
+        },
+        "doneJson": {
+          "type": "string",
+          "description": "Serialized JSON object mapping checked fiche IDs to 1.",
+          "maxLength": 4096,
+          "pattern": "^[{].*[}]$"
+        },
+        "timeJson": {
+          "type": "string",
+          "description": "Serialized JSON object mapping fiche element IDs (e.g. s28) to elapsed revision milliseconds.",
+          "maxLength": 4096,
+          "pattern": "^[{].*[}]$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the sync document was first created (immutable)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest sync update."
+        }
+      },
+      "required": ["uid", "doneJson", "timeJson", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/syncStates/{userId}": {
+      "schema": "SyncState",
+      "description": "Private per-user synchronization document keyed by Firebase Auth UID."
+    }
+  }
+}

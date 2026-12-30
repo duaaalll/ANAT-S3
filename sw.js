@@ -1,5 +1,5 @@
 const CACHE = 'anat-s3-offline-v1';
-const CORE = ['./', './index.html', './manifest.json', './icon.svg', './apple-touch-icon.png', './favicon-32.png', './offline-assets.json'];
+const CORE = ['./', './index.html', './sync.js', './firebase-applet-config.json', './manifest.json', './icon.svg', './apple-touch-icon.png', './favicon-32.png', './offline-assets.json'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(

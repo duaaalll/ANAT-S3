@@ -1,0 +1,11 @@
+{
+  "apiKey": "AIzaSyCHFrceLm18vO0QT05qfJjxLlKPgrfgRT8",
+  "appId": "1:974627046081:web:bfb813230a2cefaf5d0a40",
+  "authDomain": "gentle-valve-cskhn.firebaseapp.com",
+  "messagingSenderId": "974627046081",
+  "projectId": "gentle-valve-cskhn",
+  "projectNumber": "974627046081",
+  "storageBucket": "gentle-valve-cskhn.firebasestorage.app",
+  "version": "2",
+  "firestoreDatabaseId": "anat-s3-db"
+}

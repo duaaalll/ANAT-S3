@@ -1,0 +1,74 @@
+rules_version = '2';
+
+// Assumed Data Model:
+// Collection syncStates (ID: {userId} == Firebase Auth UID) -> fields:
+//   uid: string (required, immutable, == userId, 1 <= size <= 128)
+//   doneJson: string (required, serialized JSON object of checked fiches, 2 <= size <= 4096, matches ^[{].*[}]$)
+//   timeJson: string (required, serialized JSON object of fiche timers in ms, 2 <= size <= 4096, matches ^[{].*[}]$)
+//   createdAt: timestamp (required, immutable, == request.time on create)
+//   updatedAt: timestamp (required, == request.time on create and update)
+//
+// Access Matrix:
+// Collection syncStates ->
+//   get: owner only (isOwner(userId))
+//   list: denied (false)
+//   create: owner only (isOwner(userId), valid schema, uid == userId, createdAt == request.time, updatedAt == request.time)
+//   update: owner only (isOwner(userId), valid schema, immutable uid & createdAt, updatedAt == request.time)
+//   delete: owner only (isOwner(userId))
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    function isValidSyncState(data) {
+      return hasRequiredFields(['uid', 'doneJson', 'timeJson', 'createdAt', 'updatedAt'])
+        && hasOnlyAllowedFields(['uid', 'doneJson', 'timeJson', 'createdAt', 'updatedAt'])
+        && data.uid is string
+        && data.uid.size() >= 1
+        && data.uid.size() <= 128
+        && data.doneJson is string
+        && data.doneJson.size() >= 2
+        && data.doneJson.size() <= 4096
+        && data.doneJson.matches('^[{].*[}]$')
+        && data.timeJson is string
+        && data.timeJson.size() >= 2
+        && data.timeJson.size() <= 4096
+        && data.timeJson.matches('^[{].*[}]$')
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    match /syncStates/{userId} {
+      allow get, delete: if isOwner(userId);
+      allow list: if false;
+      allow create: if isOwner(userId)
+        && isValidSyncState(request.resource.data)
+        && request.resource.data.uid == userId
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+      allow update: if isOwner(userId)
+        && isValidSyncState(request.resource.data)
+        && areImmutableFieldsUnchanged(['uid', 'createdAt'])
+        && request.resource.data.updatedAt == request.time;
+    }
+  }
+}
