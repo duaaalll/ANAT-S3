@@ -3,7 +3,9 @@ const CORE = ['./', './index.html', './sync.js', './firebase-applet-config.json'
 
 self.addEventListener('install', (e) => {
   e.waitUntil(
-    caches.open(CACHE).then((c) => c.addAll(CORE).catch(() => {})).then(() => self.skipWaiting())
+    caches.open(CACHE)
+      .then((c) => Promise.all(CORE.map((u) => fetch(new Request(u, { cache: 'reload' })).then((r) => { if (r && r.ok) return c.put(u, r); }).catch(() => {}))))
+      .then(() => self.skipWaiting())
   );
 });
 
@@ -21,18 +23,27 @@ self.addEventListener('fetch', (e) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  // Navigation / index.html : réseau d'abord (pour avoir les mises à jour), puis cache hors-ligne
-  if (req.mode === 'navigate' || url.pathname.endsWith('/') || url.pathname.endsWith('/index.html')) {
+  // Page, sync.js et fichiers JSON de config : réseau d'abord (mises à jour immédiates), puis cache hors-ligne
+  const netFirst =
+    req.mode === 'navigate' ||
+    url.pathname.endsWith('/') ||
+    url.pathname.endsWith('/index.html') ||
+    url.pathname.endsWith('/sync.js') ||
+    url.pathname.endsWith('/firebase-applet-config.json') ||
+    url.pathname.endsWith('/offline-assets.json');
+
+  if (netFirst) {
+    const key = (req.mode === 'navigate' || url.pathname.endsWith('/')) ? './index.html' : req;
     e.respondWith(
       fetch(req)
         .then((res) => {
           if (res && res.ok) {
             const cp = res.clone();
-            caches.open(CACHE).then((c) => c.put('./index.html', cp));
+            caches.open(CACHE).then((c) => c.put(key, cp));
           }
           return res;
         })
-        .catch(() => caches.match('./index.html').then((r) => r || caches.match('./')))
+        .catch(() => caches.match(key, { ignoreSearch: true }).then((r) => r || caches.match('./index.html') || caches.match('./')))
     );
     return;
   }
