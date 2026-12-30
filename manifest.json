@@ -1,0 +1,22 @@
+{
+  "name": "Anatomie S3 — Tête et Cou",
+  "short_name": "Anatomie S3",
+  "description": "Fiches de révision d'anatomie tête et cou (MG2 Iași), utilisables hors-ligne avec images et modèles 3D.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#6B8CAD",
+  "icons": [
+    {
+      "src": "apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
