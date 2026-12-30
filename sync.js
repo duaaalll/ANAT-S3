@@ -99,28 +99,30 @@ function serializeBounded(obj) {
 function createBar() {
   const mn = document.querySelector('main');
   if (!mn) return null;
-  const bar = document.createElement('div');
-  bar.className = 'syncbar';
-  bar.id = 'syncbar';
+  let bar = document.getElementById('syncbar');
+  if (!bar) {
+    bar = document.createElement('div');
+    bar.className = 'syncbar';
+    bar.id = 'syncbar';
+    const offbar = document.getElementById('offbar');
+    const gt = document.getElementById('gtime');
+    if (offbar && offbar.parentNode === mn) offbar.insertAdjacentElement('afterend', bar);
+    else if (gt && gt.parentNode === mn) gt.insertAdjacentElement('afterend', bar);
+    else mn.insertBefore(bar, mn.firstChild);
+  }
   const ic =
     '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 19a4.5 4.5 0 0 0 .9-8.9A6 6 0 0 0 6.7 8.5 4 4 0 0 0 7 19h10.5z"/><path d="M9 14l2 2 4-4"/></svg>';
   bar.innerHTML =
     '<span class="sb-t">' +
     ic +
-    'Synchro tablette ↔ PC</span>' +
-    '<span class="sb-st" id="sb-st">Connecte ton compte Google (1 clic) pour synchroniser tes coches et chronos</span>' +
+    'Synchro</span>' +
+    '<span class="sb-st" id="sb-st">Non connecté</span>' +
     '<div class="sb-acts">' +
     '<button type="button" id="sb-in">Connecter Google</button>' +
-    '<button type="button" id="sb-now" class="sb-sec" hidden>Synchroniser</button>' +
+    '<button type="button" id="sb-now" class="sb-sec" hidden title="Forcer la synchronisation">MàJ</button>' +
     '<button type="button" id="sb-out" class="sb-sec" hidden>Déconnecter</button>' +
     '</div>' +
     '<span class="sb-fb" id="sb-fb" hidden></span>';
-
-  const offbar = document.getElementById('offbar');
-  const gt = document.getElementById('gtime');
-  if (offbar && offbar.parentNode === mn) offbar.insertAdjacentElement('afterend', bar);
-  else if (gt && gt.parentNode === mn) gt.insertAdjacentElement('afterend', bar);
-  else mn.insertBefore(bar, mn.firstChild);
 
   return {
     bar,
@@ -136,8 +138,9 @@ async function initSync() {
   const ui = createBar();
   if (!ui) return;
 
-  function setStatus(text, ok = false, err = false) {
+  function setStatus(text, ok = false, err = false, tip = '') {
     ui.st.textContent = text;
+    ui.st.title = tip || '';
     ui.st.classList.toggle('ok', ok);
     ui.st.classList.toggle('err', err);
   }
@@ -278,7 +281,7 @@ async function initSync() {
       lastPushedDone = doneJson;
       lastPushedTime = timeJson;
       const label = currentUser.email || 'compte Google';
-      setStatus('✓ Synchronisé (' + label + ') · ' + fmtHour(), true);
+      setStatus('✓ Synchronisé · ' + fmtHour(), true, false, label);
     } catch (err) {
       handleFirestoreError(err, hasRemoteDoc ? OperationType.UPDATE : OperationType.CREATE, path);
     }
@@ -328,14 +331,14 @@ async function initSync() {
       ui.btnIn.disabled = false;
       ui.btnNow.hidden = true;
       ui.btnOut.hidden = true;
-      setStatus('Connecte ton compte Google (1 clic) pour synchroniser tes coches et chronos');
+      setStatus('Non connecté');
       return;
     }
 
     ui.btnIn.hidden = true;
     ui.btnNow.hidden = false;
     ui.btnOut.hidden = false;
-    setStatus('Connexion en cours…');
+    setStatus('Connexion…');
 
     const path = 'syncStates/' + user.uid;
     const ref = doc(db, 'syncStates', user.uid);
@@ -374,7 +377,7 @@ async function initSync() {
             pushToCloud(true);
           } else {
             const label = user.email || 'compte Google';
-            setStatus('✓ Synchronisé (' + label + ') · ' + fmtHour(), true);
+            setStatus('✓ Synchronisé · ' + fmtHour(), true, false, label);
           }
           return;
         }
@@ -386,7 +389,7 @@ async function initSync() {
         lastPushedDone = serializeBounded(remoteDone);
         lastPushedTime = serializeBounded(nextTime);
         const label = user.email || 'compte Google';
-        setStatus('✓ Synchronisé (' + label + ') · ' + fmtHour(), true);
+        setStatus('✓ Synchronisé · ' + fmtHour(), true, false, label);
       },
       (err) => handleFirestoreError(err, OperationType.GET, path)
     );
