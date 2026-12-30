@@ -22,6 +22,7 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+  if (url.pathname.endsWith('/version.json')) return;
 
   // Page, sync.js et fichiers JSON de config : réseau d'abord (mises à jour immédiates), puis cache hors-ligne
   const netFirst =
