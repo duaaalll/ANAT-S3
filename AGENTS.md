@@ -64,7 +64,7 @@ Mots-clés en `<b>` : artères, veines, nerfs, faces, bords… sont colorés aut
 - **Jamais de puces cerclées** `①②③`. Toujours vérifier avec `outils/verifier.py` + test navigateur (PC et mobile 390 px, mode clair + sombre OLED, 0 débordement, 0 chevauchement).
 
 ## État actuel & travail en Remote (Google Drive)
-- **142 fiches** (les fiches 16 et 17 de la voûte ont été fusionnées dans la **fiche 16**, numéros 18–143 inchangés, `#s17` redirige vers `#s16`).
+- **138 fiches** (fusions : voûte 16+17 → **16**, orbite 29+30+31 → **29**, fosses nasales 32+33 → **32**, fosse infratemporale 34+35 → **34** ; tous les autres numéros inchangés et redirections `#s17/#s30/#s31/#s33/#s35` actives).
 - **Ostéologie (1–38) :** 100 % terminée et vérifiée (15 modèles 3D `.glb` + 237 repères vérifiés, synchro Texte ↔ 3D, Mémento).
 - **Artères (51–69) :** texte aligné sur Livre Dr. Anca + Kamina (0 Doc CM/TP). POC `.artbox` validé et publié sur la **fiche 51** (prêt à décliner sur 52–69).
 - **Google Drive privé (pour les sessions Remote sans PC) :**
